@@ -30,6 +30,7 @@ include:
   - apps/media/configarr.yaml
   - apps/media/tracearr.yaml
   - apps/media/seerr.yaml
+  - apps/media/holyarrs.yaml
   # Tools
   - apps/tools/homepage.yaml
   - apps/tools/homarr.yaml

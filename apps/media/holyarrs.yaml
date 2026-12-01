@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json
+services:
+  holyarrs:
+    container_name: holyarrs
+    image: holyarrs/holyarrs:latest
+    profiles: ["holyarrs"]
+    deploy:
+      resources:
+        limits:
+          memory: ${HOLYARRS_MEMORY_LIMIT:-512M}
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      HOLYARRS_ALLOWED_HOSTS: holyarrs,holyarrs.${DOMAIN_NAME},holyarrs.${TUNNEL_DOMAIN},${PHYSICAL_SERVER_IP}
+    volumes:
+      - holyarrs_data:/config
+      - myMedia:/media
+    restart: ${UNIVERSAL_RESTART_POLICY:-unless-stopped}
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      - traefik
+    labels:
+      traefik.enable: true
+      traefik.http.services.holyarrs.loadbalancer.server.port: 6262
+      traefik.http.routers.holyarrs.entrypoints: websecure,tunnel
+      homepage.group: Media Management
+      homepage.name: HolyArrs
+      homepage.href: //holyarrs.${DOMAIN_NAME}
+      homepage.description: Shows, movies and music
+
+volumes:
+  holyarrs_data:

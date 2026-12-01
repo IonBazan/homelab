@@ -13,6 +13,8 @@
     - Tracearr:
         icon: mdi-chart-timeline-variant
         href: https://tracearr.{{HOMEPAGE_VAR_TUNNEL_DOMAIN}}
+    - HolyArrs:
+        href: https://holyarrs.{{HOMEPAGE_VAR_TUNNEL_DOMAIN}}
     - Sonarr:
         icon: sh-sonarr.webp
         href: https://sonarr.{{HOMEPAGE_VAR_TUNNEL_DOMAIN}}

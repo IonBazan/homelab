@@ -95,6 +95,8 @@ check absent  configarr flaresolverr
 check present tools    upsnap
 check present full     upsnap
 check absent  default  upsnap
+check absent  full     holyarrs
+check absent  arrs     holyarrs
 check present full     cloudflared
 check absent  default  cloudflared
 check absent  network  cloudflared

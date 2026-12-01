@@ -65,6 +65,10 @@ services:
     ports:
       - ${SEERR_PORT:-5055}:5055/tcp
 
+  holyarrs:
+    ports:
+      - ${HOLYARRS_PORT:-6262}:6262/tcp
+
   # Tools
   homepage:
     ports:
