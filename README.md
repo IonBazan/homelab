@@ -51,14 +51,14 @@ Most services have a memory limit, so one misbehaving container cannot starve th
 limit with `<SERVICE>_MEMORY_LIMIT` in `.env`, the service name in upper case with `_` for `-`
 (for example `RADARR_MEMORY_LIMIT=2G` or `TRACEARR_DB_MEMORY_LIMIT=4G`).
 
-| Limit | Services                                                       |
-|-------|----------------------------------------------------------------|
-| 64M   | ddns-updater                                                   |
-| 128M  | pocket-id, tinyauth, gangplank, cloudflared                    |
-| 256M  | gluetun, traefik, tailscale, glances, upsnap                   |
-| 512M  | bazarr, prowlarr, configarr, pihole, homepage, tracearr-redis  |
-| 1G    | radarr, sonarr, sabnzbd, seerr, tracearr, homarr, homebridge   |
-| 2G    | plex, jellyfin, tracearr-db                                    |
+| Limit | Services                                                                |
+|-------|-------------------------------------------------------------------------|
+| 64M   | ddns-updater                                                            |
+| 128M  | pocket-id, tinyauth, gangplank, cloudflared                             |
+| 256M  | gluetun, traefik, tailscale, glances, upsnap                            |
+| 512M  | bazarr, prowlarr, configarr, pihole, homepage, tracearr-redis, holyarrs |
+| 1G    | radarr, sonarr, sabnzbd, seerr, tracearr, homarr, homebridge            |
+| 2G    | plex, jellyfin, tracearr-db                                             |
 
 Services whose memory use grows with their workload have no limit: Ollama and Open WebUI, Home
 Assistant, FlareSolverr and qBittorrent.
@@ -155,6 +155,7 @@ flowchart TB
             direction TB
             seerr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/seerr.png", label: "Seerr", pos: "b", w: 40, h: 40, constraint: "on" }
             tracearr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/tracearr.png", label: "Tracearr", pos: "b", w: 40, h: 40, constraint: "on" }
+            holyarrs@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/holyarrs.png", label: "HolyArrs (optional)", pos: "b", w: 40, h: 40, constraint: "on" }
         end
     end
 
@@ -181,6 +182,7 @@ flowchart TB
     prowlarr -->|"Cloudflare challenges"| flaresolverr
     tracearr -->|"playback stats"| servers
     seerr -->|"requests"| arr
+    holyarrs -.->|"sends downloads"| qbit & sabnzbd
 
     traefik --> auth
     auth -->|"Tinyauth protects"| arr
@@ -227,7 +229,8 @@ There are three kinds of profile:
 The AI stack, Pocket ID, Tinyauth, Homarr and Cloudflared are heavy or need extra setup. Home
 automation and FlareSolverr are not needed by everyone. Pi-hole and Gangplank change how the host or router
 behaves, and UpSnap needs the host network. So only `full` or their own profiles start them.
-Configarr is in no group. It only runs when you call it, see Configarr under Media.
+Configarr is in no group. It only runs when you call it, see Configarr under Media. HolyArrs is in
+no group either while it is being tried out, so only its own `holyarrs` profile starts it.
 
 ### Dependencies
 
@@ -512,8 +515,8 @@ requests to Traefik's `tunnel` entrypoint, so no web port is open on your router
 stays hidden. Cloudflare Access asks for a login before any request reaches the tunnel.
 
 Traefik's default rule matches both `<app>.${DOMAIN_NAME}` and `<app>.${TUNNEL_DOMAIN}`, but only
-routers that list the `tunnel` entrypoint answer from the tunnel. Seerr, Tracearr and qBittorrent
-add it to their router:
+routers that list the `tunnel` entrypoint answer from the tunnel. Seerr, Tracearr, HolyArrs and
+qBittorrent add it to their router:
 
 ```yaml
 traefik.http.routers.<app>.entrypoints: websecure,tunnel
@@ -829,6 +832,19 @@ Radarr and Sonarr. It replaces Overseerr and Jellyseerr.
 Set it up in its wizard on first visit. Pick Plex or Jellyfin, sign in, then add Radarr and Sonarr
 under *Settings > Services* at `http://radarr:7878` and `http://sonarr:8989`, with the API keys from
 `.env`. For the Homepage widget, copy *Settings > General > API Key* into `SEERR_API_KEY`.
+
+#### [HolyArrs](https://holyarrs.com) ([definition](apps/media/holyarrs.yaml))
+One app for shows, movies and music that covers what Sonarr, Radarr, Lidarr, Prowlarr, Bazarr and
+Seerr do. It sends downloads to qBittorrent or SABnzbd and works with Plex and Jellyfin.
+- **Ports:** 6262:6262/tcp (HOLYARRS_PORT), overlay only, see [Host ports](#host-ports)
+- **Profiles:** `holyarrs` only, so no group starts it
+
+It mounts `/media` like the *arr apps and the download clients, so point its library and download
+folders at the same `/media/...` paths Sonarr and Radarr use and imports stay moves on one
+filesystem. It only answers the hosts in `HOLYARRS_ALLOWED_HOSTS`: `holyarrs`,
+`holyarrs.${DOMAIN_NAME}`, `holyarrs.${TUNNEL_DOMAIN}` and `PHYSICAL_SERVER_IP`. It is on the
+tunnel with its own login and no Tinyauth. The first person to open it becomes the owner, so create
+the owner account right after the first start.
 
 #### [Sonarr](https://sonarr.tv) ([definition](apps/media/sonarr.yaml))
 Finds, downloads and organizes TV shows from Usenet and torrents.
