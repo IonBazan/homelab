@@ -115,7 +115,7 @@ it. `docker compose run --rm <app>` still works, because naming a service enable
   Seerr, Tracearr, the media management apps and Homepage are on the tunnel (never the video
   servers), and only when asked. An app behind Tinyauth adds an
   `<app>-tunnel` router on `tunnel` without the middleware instead, since Tinyauth only works on the
-  LAN. Add the app to the *Remote* group in `apps/config/homepage/services.yaml` too.
+  LAN.
 - An app with no login of its own gets
   `traefik.http.routers.<app>.middlewares: ${TINYAUTH_ENABLED:+tinyauth@docker}`, so Tinyauth
   protects it whenever `TINYAUTH_ENABLED` is set.

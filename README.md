@@ -1011,10 +1011,8 @@ weather, clock, web search).
 - Reachable at `https://home.${DOMAIN_NAME}` and at the bare apex `https://${DOMAIN_NAME}`, and
   through the tunnel at `https://home.${TUNNEL_DOMAIN}`.
 
-The service tiles link to `<app>.${DOMAIN_NAME}`, which only resolves at home or over Tailscale. The
-*Remote* group at the top, from [`services.yaml`](apps/config/homepage/services.yaml), links to
-Seerr, Tracearr and the media management apps at `<app>.${TUNNEL_DOMAIN}`, plus Plex at
-`app.plex.tv`, for use away from home.
+The service tiles link to `<app>.${DOMAIN_NAME}`, which only resolves at home or over Tailscale. For
+links to the apps on the tunnel, use the Cloudflare Access App Launcher.
 
 The page builds itself from the `homepage.*` labels on each container, so a new service shows up on
 its own. Info widgets and layout are in [`apps/config/homepage/`](apps/config/homepage/). Set
