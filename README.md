@@ -1024,7 +1024,7 @@ links to the apps on the tunnel, use the Cloudflare Access App Launcher.
 The page builds itself from the `homepage.*` labels on each container, so a new service shows up on
 its own. Info widgets and layout are in [`apps/config/homepage/`](apps/config/homepage/). Set
 `WEATHER_LATITUDE` and `WEATHER_LONGITUDE` in `.env` for the weather widget. Icons come from
-[selfh.st](https://selfh.st/icons/) (`sh-<name>.webp`), with `mdi-…` icons for the few missing there.
+[selfh.st](https://selfh.st/icons/) (`sh-<name>.webp`).
 
 A service tile shows live stats when its credential is set in `.env`. Otherwise it is just a link.
 The credentials are Sonarr, Radarr and Prowlarr (`*_API_KEY`), Pi-hole (`PIHOLE_PASSWORD`), Plex

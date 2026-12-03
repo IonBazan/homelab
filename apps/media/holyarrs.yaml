@@ -30,6 +30,7 @@ services:
       traefik.http.routers.holyarrs.entrypoints: websecure,tunnel
       homepage.group: Media Management
       homepage.name: HolyArrs
+      homepage.icon: sh-holyarrs.webp
       homepage.href: //holyarrs.${DOMAIN_NAME}
       homepage.description: Shows, movies and music
 

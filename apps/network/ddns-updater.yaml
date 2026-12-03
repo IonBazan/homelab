@@ -29,6 +29,6 @@ services:
       traefik.http.routers.ddns-updater.middlewares: ${TINYAUTH_ENABLED:+tinyauth@docker}
       homepage.group: Network
       homepage.name: DDNS Updater
-      homepage.icon: mdi-ip-network-outline
+      homepage.icon: sh-ddns-updater.webp
       homepage.href: //ddns-updater.${DOMAIN_NAME}
       homepage.description: Dynamic DNS

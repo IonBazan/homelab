@@ -38,7 +38,7 @@ services:
       traefik.http.services.tracearr.loadbalancer.server.port: 3000
       homepage.group: Media Management
       homepage.name: Tracearr
-      homepage.icon: mdi-chart-timeline-variant
+      homepage.icon: sh-tracearr.webp
       homepage.href: //tracearr.${DOMAIN_NAME}
       homepage.description: Playback analytics
       homepage.widget.type: tracearr
