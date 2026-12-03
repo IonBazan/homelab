@@ -550,9 +550,16 @@ Set up the tunnel once in Cloudflare Zero Trust:
 3. Delete the old `*.TUNNEL_DOMAIN` `A` record. If Cloudflare does not create the wildcard record
    for you, add a proxied `CNAME` from `*.TUNNEL_DOMAIN` to `<tunnel id>.cfargotunnel.com`.
 4. **Access → Applications → Add → Self-hosted** for `*.TUNNEL_DOMAIN`, with an *Allow* policy that
-   lists your family's email addresses and **One-time PIN** as the login method. Visitors get a code
+   lists the admins' email addresses and **One-time PIN** as the login method. Visitors get a code
    by email before Cloudflare lets them through, and everyone else is stopped at Cloudflare's edge.
    The free plan covers 50 users.
+5. For each app the family uses (Tracearr and HolyArrs), add one more self-hosted application for
+   `<app>.TUNNEL_DOMAIN`, with an *Allow* policy that lists both the admins' and the family's
+   addresses. Cloudflare checks an exact hostname before the wildcard, so this policy replaces the
+   admins-only one for that app, and the wildcard tunnel rule still routes it. Give it a name and a
+   [selfh.st](https://selfh.st/icons/) logo URL such as
+   `https://cdn.jsdelivr.net/gh/selfhst/icons/png/tracearr.png`, and turn on **App Launcher** to list
+   it on your team's launcher page.
 
 Use the zone apex because Cloudflare's free certificate only covers one level below it
 (`*.example.tld`). A deeper name such as `tracearr.tunnel.example.tld` fails with a certificate
