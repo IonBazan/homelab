@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json
 services:
   pocket-id:
-    image: pocketid/pocket-id:next
+    image: pocketid/pocket-id:v3
     container_name: pocket-id
     profiles: ["pocket-id", "tinyauth", "auth", "full"]
     deploy:
