@@ -69,9 +69,7 @@ check present media    jellyfin
 check present full     jellyfin
 check absent  basic    jellyfin
 check absent  default  jellyfin
-check present media    seerr
-check present arrs     seerr
-for app in radarr sonarr prowlarr bazarr configarr; do
+for app in radarr sonarr prowlarr bazarr configarr seerr; do
   check present arrs "$app"
   for profile in media basic default full; do check absent "$profile" "$app"; done
 done

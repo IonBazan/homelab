@@ -3,7 +3,7 @@ services:
   seerr:
     image: seerr/seerr:latest
     container_name: seerr
-    profiles: ["seerr", "arrs", "media", "basic", "default", "full"]
+    profiles: ["seerr", "arrs"]
     deploy:
       resources:
         limits:

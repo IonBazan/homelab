@@ -153,7 +153,7 @@ flowchart TB
         end
         subgraph mtools["Media tools"]
             direction TB
-            seerr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/seerr.png", label: "Seerr", pos: "b", w: 40, h: 40, constraint: "on" }
+            seerr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/seerr.png", label: "Seerr (optional)", pos: "b", w: 40, h: 40, constraint: "on" }
             tracearr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/tracearr.png", label: "Tracearr", pos: "b", w: 40, h: 40, constraint: "on" }
             holyarrs@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/holyarrs.png", label: "HolyArrs", pos: "b", w: 40, h: 40, constraint: "on" }
         end
@@ -222,9 +222,9 @@ There are three kinds of profile:
 
 | Group | Starts | Use it when |
 | --- | --- | --- |
-| `basic` | Plex, HolyArrs, Seerr, Tracearr, qBittorrent behind the VPN, Homepage, Glances and DDNS Updater | You reach the apps by host port or over Tailscale, without Traefik |
+| `basic` | Plex, HolyArrs, Tracearr, qBittorrent behind the VPN, Homepage, Glances and DDNS Updater | You reach the apps by host port or over Tailscale, without Traefik |
 | `default` | Everything in `basic`, plus Traefik and Tailscale | The usual setup, and the value `.env.example` ships with |
-| `full` | Every long-running service in the repo except the classic *arr apps, including Jellyfin, home automation, FlareSolverr, AI, Pocket ID, Tinyauth, Homarr, UpSnap, Pi-hole, Gangplank and Cloudflared | The host is dedicated to this stack and you want all of it |
+| `full` | Every long-running service in the repo except the classic *arr apps and Seerr, including Jellyfin, home automation, FlareSolverr, AI, Pocket ID, Tinyauth, Homarr, UpSnap, Pi-hole, Gangplank and Cloudflared | The host is dedicated to this stack and you want all of it |
 
 The AI stack, Pocket ID, Tinyauth, Homarr and Cloudflared are heavy or need extra setup. Home
 automation and FlareSolverr are not needed by everyone. Pi-hole and Gangplank change how the host or router
@@ -232,9 +232,8 @@ behaves, and UpSnap needs the host network. So only `full` or their own profiles
 
 Plex is the media server in `basic` and `default`. Add `jellyfin` to run Jellyfin too.
 
-HolyArrs replaces the classic *arr apps, so Sonarr, Radarr, Prowlarr, Bazarr and Configarr are in no
-group, not even `full`. Add `arrs` to run them, next to HolyArrs or instead of it. `arrs` also
-includes Seerr.
+HolyArrs replaces the classic *arr apps and Seerr, so Sonarr, Radarr, Prowlarr, Bazarr, Configarr and
+Seerr are in no group, not even `full`. Add `arrs` to run them, next to HolyArrs or instead of it.
 
 ### Dependencies
 
@@ -255,7 +254,7 @@ COMPOSE_PROFILES="default,auth,ai"          # plus Pocket ID and the AI stack
 COMPOSE_PROFILES="default,homarr"           # plus one extra app
 COMPOSE_PROFILES="default,arrs"             # plus the classic *arr apps
 COMPOSE_PROFILES="plex,holyarrs,vpn,traefik" # a media-only box
-COMPOSE_PROFILES="full"                     # everything except the classic *arr apps
+COMPOSE_PROFILES="full"                     # everything except the arrs profile
 ```
 
 To check what a value starts before launching it:
@@ -840,7 +839,7 @@ generates.
 Request manager for Plex and Jellyfin. Users ask for a film or show, and approved requests go to
 Radarr and Sonarr. It replaces Overseerr and Jellyseerr.
 - **Ports:** 5055:5055/tcp (SEERR_PORT), overlay only, see [Host ports](#host-ports)
-- **Profiles:** `seerr`, `arrs`, `media`, `basic`, `default`, `full`
+- **Profiles:** `seerr`, `arrs`
 
 Set it up in its wizard on first visit. Pick Plex or Jellyfin, sign in, then add Radarr and Sonarr
 under *Settings > Services* at `http://radarr:7878` and `http://sonarr:8989`, with the API keys from

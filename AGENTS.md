@@ -73,10 +73,10 @@ that file), its category profiles, then the groups it belongs to:
 
 - `basic` — the everyday stack: media, arrs, vpn, tools, network
 - `default` — `basic` plus traefik and tailscale
-- `full` — every long-running service except the classic *arr apps
+- `full` — every long-running service except those in `arrs`
 - `media` / `plex` / `jellyfin` — media servers, HolyArrs and the media tools
-- `arrs` — the classic *arr apps and Configarr, which HolyArrs replaces, plus Seerr. Apart from Seerr,
-  they are in no other category or group
+- `arrs` — the classic *arr apps, Configarr and Seerr, which HolyArrs replaces. They are in no other
+  category or group
 - `vpn` — anything that must sit behind gluetun
 - `ai`, `auth`, `automation`, `homarr`, `network`, `pihole`, `tailscale`, `tools`, `traefik` — the
   remaining groupings
