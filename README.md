@@ -222,13 +222,15 @@ There are three kinds of profile:
 
 | Group | Starts | Use it when |
 | --- | --- | --- |
-| `basic` | Media servers, HolyArrs, Seerr, Tracearr, qBittorrent behind the VPN, Homepage, Glances and DDNS Updater | You reach the apps by host port or over Tailscale, without Traefik |
+| `basic` | Plex, HolyArrs, Seerr, Tracearr, qBittorrent behind the VPN, Homepage, Glances and DDNS Updater | You reach the apps by host port or over Tailscale, without Traefik |
 | `default` | Everything in `basic`, plus Traefik and Tailscale | The usual setup, and the value `.env.example` ships with |
-| `full` | Every long-running service in the repo except the classic *arr apps, including home automation, FlareSolverr, AI, Pocket ID, Tinyauth, Homarr, UpSnap, Pi-hole, Gangplank and Cloudflared | The host is dedicated to this stack and you want all of it |
+| `full` | Every long-running service in the repo except the classic *arr apps, including Jellyfin, home automation, FlareSolverr, AI, Pocket ID, Tinyauth, Homarr, UpSnap, Pi-hole, Gangplank and Cloudflared | The host is dedicated to this stack and you want all of it |
 
 The AI stack, Pocket ID, Tinyauth, Homarr and Cloudflared are heavy or need extra setup. Home
 automation and FlareSolverr are not needed by everyone. Pi-hole and Gangplank change how the host or router
 behaves, and UpSnap needs the host network. So only `full` or their own profiles start them.
+
+Plex is the media server in `basic` and `default`. Add `jellyfin` to run Jellyfin too.
 
 HolyArrs replaces the classic *arr apps, so Sonarr, Radarr, Prowlarr, Bazarr and Configarr are in no
 group, not even `full`. Add `arrs` to run them, next to HolyArrs or instead of it. `arrs` also
@@ -743,7 +745,7 @@ Adds devices that don't support HomeKit to Apple Home.
 #### [Jellyfin](https://jellyfin.org) ([definition](apps/media/jellyfin.yaml))
 Free media server for your own library.
 - **Ports:** 8096:8096/tcp, 8920:8920/tcp (JELLYFIN_PORT, JELLYFIN_HTTPS_PORT), overlay only, see [Host ports](#host-ports)
-- **Profiles:** `jellyfin`, `media`, `basic`, `default`, `full`
+- **Profiles:** `jellyfin`, `media`, `full`
 
 #### [Plex](https://www.plex.tv) ([definition](apps/media/plex.yaml))
 Media server that streams your library to almost any device.

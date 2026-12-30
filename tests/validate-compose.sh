@@ -64,6 +64,11 @@ check present homarr   homarr
 check absent  tools    homarr
 
 check present media    plex
+check present default  plex
+check present media    jellyfin
+check present full     jellyfin
+check absent  basic    jellyfin
+check absent  default  jellyfin
 check present media    seerr
 check present arrs     seerr
 for app in radarr sonarr prowlarr bazarr configarr; do
