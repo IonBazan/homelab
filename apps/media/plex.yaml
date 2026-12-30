@@ -31,6 +31,7 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - plex_data:/config
+      - ${BACKUP_DIR:?set BACKUP_DIR in .env}/plex:/backups
       - ${PLEX_TRANSCODE_DIR:-/tmp}:/transcode
       - myMedia:/mnt/media
     restart: ${UNIVERSAL_RESTART_POLICY:-unless-stopped}

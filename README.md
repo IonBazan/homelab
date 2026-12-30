@@ -394,6 +394,8 @@ I keep everything in the home directory of the user that runs the stack:
     ├── sonarr/         created by scripts/setup-env.sh (see Backups below)
     ├── prowlarr/
     ├── bazarr/
+    ├── holyarrs/
+    ├── plex/
     ├── tracearr/
     └── homeassistant/
 ```
@@ -437,6 +439,8 @@ Drive client) works too.
 | `sonarr` | `/config/Backups` | Sonarr > System > Backup (weekly by default) |
 | `prowlarr` | `/config/Backups` | Prowlarr > System > Backup (weekly by default) |
 | `bazarr` | `/config/backup` | Bazarr > Settings > Backup (weekly by default) |
+| `holyarrs` | `/config/backups` | HolyArrs > Settings > Backups (daily by default), see [HolyArrs](#holyarrs-definition) |
+| `plex` | `/backups` | Plex > Settings > Scheduled Tasks, needs a one-time setup, see [Plex](#plex-definition) |
 | `tracearr` | `/data/backup` | Tracearr's backup settings |
 | `homeassistant` | `/config/backups` | Home Assistant > Settings > System > Backups |
 
@@ -445,7 +449,8 @@ deletes its own old backups, so the sync tool should either mirror deletions or 
 history.
 
 Each app must be able to write to its subdirectory. The linuxserver apps (Radarr, Sonarr, Prowlarr,
-Bazarr) run as `PUID` and Home Assistant runs as root, so directories you own work for them.
+Bazarr), HolyArrs and Plex run as `PUID` and Home Assistant runs as root, so directories you own work
+for them.
 Tracearr runs as uid 1001, so its directory must belong to that uid
 ([Tracearr docs](https://docs.tracearr.com/configuration/backup#permissions)):
 
@@ -756,6 +761,21 @@ It gets the host's `/dev/dri` for Intel Quick Sync and VAAPI hardware transcodin
 *Settings > Transcoder > Use hardware acceleration when available* in Plex, which needs Plex Pass.
 Transcodes go to `/transcode` (`PLEX_TRANSCODE_DIR`, default `/tmp`) instead of the config volume.
 
+**Backups:** set *Settings > Scheduled Tasks > Backup directory* to `/backups` so the library
+database lands in `BACKUP_DIR`. That backup leaves out `Preferences.xml`, which holds the server's
+identity and token. Without it, a reinstalled Plex shows up as a new server to everyone you share
+with. Copy it once, and again if you sign the server out and back in. It contains your Plex token, so
+keep it private:
+
+```bash
+docker cp "plex:/config/Library/Application Support/Plex Media Server/Preferences.xml" /path/to/backups/plex/
+```
+
+To bring the server back on a new volume, start Plex once without `PLEX_CLAIM`, stop it, and copy the
+file back with `docker cp -a` as the user with `PUID`. Then restore the newest database backup by
+following [Plex's guide](https://support.plex.tv/articles/202485658-restore-a-database-backed-up-via-scheduled-tasks/)
+and start Plex. Don't run two servers with the same `Preferences.xml`.
+
 #### [Prowlarr](https://prowlarr.com) ([definition](apps/media/prowlarr.yaml))
 Manages Usenet and torrent indexers for the *arr apps.
 - **Ports:** 9696:9696/tcp (PROWLARR_PORT), overlay only, see [Host ports](#host-ports)
@@ -863,6 +883,17 @@ widgets against the compatible APIs HolyArrs serves at `/sonarr` and `/radarr`, 
 *Settings > API Keys*, on the *Requests from Seerr and Overseerr* card, turn on *Answer Seerr and
 Overseerr*, then make a key for *Shows* (`HOLYARRS_SONARR_API_KEY`) and one for *Movies*
 (`HOLYARRS_RADARR_API_KEY`). Each key is shown once. HolyArrs' own `hak_` keys do not work here.
+
+**Backups:** they leave out the master key that decrypts saved passwords and API keys. Download it once
+under *Settings > Backups > Download key kit* and keep it outside `BACKUP_DIR`.
+
+A restore moves the current databases into `/config/backups`, which fails while that folder is a
+separate mount, and HolyArrs then won't start. To restore on a running install, first remove the
+`/config/backups` line from `apps/media/holyarrs.yaml`, run `docker compose up -d holyarrs`, use
+*Restore from a file*, then put the line back. A new install has no databases to move, so follow
+[HolyArrs'
+guide](https://github.com/HolyArrs/HolyArrs/blob/main/docs/run/backups.md#move-to-a-new-machine) and
+restore before the first start.
 
 #### [Sonarr](https://sonarr.tv) ([definition](apps/media/sonarr.yaml))
 Finds, downloads and organizes TV shows from Usenet and torrents.

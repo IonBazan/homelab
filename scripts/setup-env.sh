@@ -289,7 +289,7 @@ echo "Backups:"
 backup_dir=$(raw_value BACKUP_DIR "$ENV_FILE")
 case $backup_dir in
   /*)
-    for app in radarr sonarr prowlarr bazarr tracearr homeassistant; do
+    for app in radarr sonarr prowlarr bazarr holyarrs plex tracearr homeassistant; do
       make_dir "$backup_dir/$app"
     done
     if [ "$(id -u)" = "0" ]; then

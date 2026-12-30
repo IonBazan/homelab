@@ -15,6 +15,7 @@ services:
       HOLYARRS_ALLOWED_HOSTS: holyarrs,holyarrs.${DOMAIN_NAME},holyarrs.${TUNNEL_DOMAIN},${PHYSICAL_SERVER_IP}
     volumes:
       - holyarrs_data:/config
+      - ${BACKUP_DIR:?set BACKUP_DIR in .env}/holyarrs:/config/backups
       - myMedia:/media
     restart: ${UNIVERSAL_RESTART_POLICY:-unless-stopped}
     logging:
