@@ -330,6 +330,8 @@ MANUAL=(
   "JELLYFIN_API_KEY|Homepage widget - Jellyfin > Dashboard > API Keys"
   "HOMEASSISTANT_TOKEN|Homepage widget - HA long-lived token"
   "SEERR_API_KEY|Homepage widget - Seerr > Settings > General > API Key"
+  "HOLYARRS_SONARR_API_KEY|Homepage widget - HolyArrs > Settings > API Keys > Shows"
+  "HOLYARRS_RADARR_API_KEY|Homepage widget - HolyArrs > Settings > API Keys > Movies"
   "TRACEARR_API_KEY|Homepage widget - Tracearr settings > API key"
   "TRAEFIK_DASHBOARD_AUTH|optional - htpasswd hash, \$ doubled to \$\$"
 )

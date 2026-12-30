@@ -858,6 +858,13 @@ filesystem. It only answers the hosts in `HOLYARRS_ALLOWED_HOSTS`: `holyarrs`,
 tunnel with its own login and no Tinyauth. The first person to open it becomes the owner, so create
 the owner account right after the first start.
 
+Homepage shows its library in two extra tiles, *HolyArrs Shows* and *HolyArrs Movies*, defined in
+[`services.yaml`](apps/config/homepage/services.yaml). They use the Sonarr and Radarr widgets against
+the compatible APIs HolyArrs serves at `/sonarr` and `/radarr`, which are off by default. Under
+*Settings > API Keys*, on the *Requests from Seerr and Overseerr* card, turn on *Answer Seerr and
+Overseerr*, then make a key for *Shows* (`HOLYARRS_SONARR_API_KEY`) and one for *Movies*
+(`HOLYARRS_RADARR_API_KEY`). Each key is shown once. HolyArrs' own `hak_` keys do not work here.
+
 #### [Sonarr](https://sonarr.tv) ([definition](apps/media/sonarr.yaml))
 Finds, downloads and organizes TV shows from Usenet and torrents.
 - **Ports:** 8989:8989/tcp (SONARR_PORT), overlay only, see [Host ports](#host-ports)
@@ -1034,6 +1041,7 @@ its own. Info widgets and layout are in [`apps/config/homepage/`](apps/config/ho
 A service tile shows live stats when its credential is set in `.env`. Otherwise it is just a link.
 The credentials are Sonarr, Radarr and Prowlarr (`*_API_KEY`), Pi-hole (`PIHOLE_PASSWORD`), Plex
 (`PLEX_TOKEN`), Jellyfin (`JELLYFIN_API_KEY`), Bazarr (`BAZARR_API_KEY`), Seerr (`SEERR_API_KEY`),
+HolyArrs (`HOLYARRS_SONARR_API_KEY`, `HOLYARRS_RADARR_API_KEY`),
 Tracearr (`TRACEARR_API_KEY`), Home Assistant (`HOMEASSISTANT_TOKEN`) and qBittorrent
 (`QBITTORRENT_USERNAME`, `QBITTORRENT_PASSWORD`).
 
