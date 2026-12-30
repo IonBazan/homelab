@@ -858,9 +858,8 @@ filesystem. It only answers the hosts in `HOLYARRS_ALLOWED_HOSTS`: `holyarrs`,
 tunnel with its own login and no Tinyauth. The first person to open it becomes the owner, so create
 the owner account right after the first start.
 
-Homepage shows its library in two extra tiles, *HolyArrs Shows* and *HolyArrs Movies*, defined in
-[`services.yaml`](apps/config/homepage/services.yaml). They use the Sonarr and Radarr widgets against
-the compatible APIs HolyArrs serves at `/sonarr` and `/radarr`, which are off by default. Under
+Its Homepage tile has two widgets, one for shows and one for movies. They use the Sonarr and Radarr
+widgets against the compatible APIs HolyArrs serves at `/sonarr` and `/radarr`, which are off by default. Under
 *Settings > API Keys*, on the *Requests from Seerr and Overseerr* card, turn on *Answer Seerr and
 Overseerr*, then make a key for *Shows* (`HOLYARRS_SONARR_API_KEY`) and one for *Movies*
 (`HOLYARRS_RADARR_API_KEY`). Each key is shown once. HolyArrs' own `hak_` keys do not work here.

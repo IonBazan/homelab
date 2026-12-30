@@ -1,22 +1,3 @@
 # Services are discovered automatically from `homepage.*` labels on the
 # containers (see apps/<category>/*.yaml). Add anything without a container here,
 # following https://gethomepage.dev/configs/services/
-
-# HolyArrs answers as Sonarr and Radarr, and labels only allow one tile per container
-- Media Management:
-    - HolyArrs Shows:
-        icon: sh-holyarrs.webp
-        href: //holyarrs.{{HOMEPAGE_VAR_DOMAIN_NAME}}
-        description: TV series
-        widget:
-          type: sonarr
-          url: http://holyarrs:6262/sonarr
-          key: "{{HOMEPAGE_VAR_HOLYARRS_SONARR_API_KEY}}"
-    - HolyArrs Movies:
-        icon: sh-holyarrs.webp
-        href: //holyarrs.{{HOMEPAGE_VAR_DOMAIN_NAME}}
-        description: Movies
-        widget:
-          type: radarr
-          url: http://holyarrs:6262/radarr
-          key: "{{HOMEPAGE_VAR_HOLYARRS_RADARR_API_KEY}}"

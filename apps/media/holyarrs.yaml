@@ -33,6 +33,12 @@ services:
       homepage.icon: sh-holyarrs.webp
       homepage.href: //holyarrs.${DOMAIN_NAME}
       homepage.description: Shows, movies and music
+      homepage.widgets[0].type: sonarr
+      homepage.widgets[0].url: http://holyarrs:6262/sonarr
+      homepage.widgets[0].key: ${HOLYARRS_SONARR_API_KEY:-}
+      homepage.widgets[1].type: radarr
+      homepage.widgets[1].url: http://holyarrs:6262/radarr
+      homepage.widgets[1].key: ${HOLYARRS_RADARR_API_KEY:-}
 
 volumes:
   holyarrs_data:
