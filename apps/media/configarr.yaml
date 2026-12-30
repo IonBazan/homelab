@@ -3,7 +3,7 @@ services:
   configarr:
     image: configarr/configarr:latest
     container_name: configarr
-    profiles: ["configarr"]
+    profiles: ["configarr", "arrs"]
     deploy:
       resources:
         limits:

@@ -3,7 +3,7 @@ services:
   holyarrs:
     container_name: holyarrs
     image: holyarrs/holyarrs:latest
-    profiles: ["holyarrs"]
+    profiles: ["holyarrs", "media", "basic", "default", "full"]
     deploy:
       resources:
         limits:

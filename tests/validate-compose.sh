@@ -66,7 +66,10 @@ check absent  tools    homarr
 check present media    plex
 check present media    seerr
 check present arrs     seerr
-check present arrs     radarr
+for app in radarr sonarr prowlarr bazarr configarr; do
+  check present arrs "$app"
+  for profile in media basic default full; do check absent "$profile" "$app"; done
+done
 check absent  arrs     flaresolverr
 check absent  media    flaresolverr
 check absent  default  flaresolverr
@@ -86,7 +89,6 @@ check present auth     traefik
 check present tinyauth pocket-id
 check absent  tinyauth traefik
 check absent  default  tinyauth
-check absent  full     configarr
 check present full     sabnzbd
 check absent  default  sabnzbd
 check present configarr configarr
@@ -95,7 +97,7 @@ check absent  configarr flaresolverr
 check present tools    upsnap
 check present full     upsnap
 check absent  default  upsnap
-check absent  full     holyarrs
+for profile in media basic default full; do check present "$profile" holyarrs; done
 check absent  arrs     holyarrs
 check present full     cloudflared
 check absent  default  cloudflared

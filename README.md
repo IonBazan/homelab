@@ -135,7 +135,7 @@ flowchart TB
 
     subgraph media["Media"]
         direction TB
-        subgraph arr["Arr apps"]
+        subgraph arr["Classic arr apps (optional)"]
             direction TB
             radarr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/radarr.png", label: "Radarr", pos: "b", w: 40, h: 40, constraint: "on" }
             sonarr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/sonarr.png", label: "Sonarr", pos: "b", w: 40, h: 40, constraint: "on" }
@@ -155,7 +155,7 @@ flowchart TB
             direction TB
             seerr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/seerr.png", label: "Seerr", pos: "b", w: 40, h: 40, constraint: "on" }
             tracearr@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/tracearr.png", label: "Tracearr", pos: "b", w: 40, h: 40, constraint: "on" }
-            holyarrs@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/holyarrs.png", label: "HolyArrs (optional)", pos: "b", w: 40, h: 40, constraint: "on" }
+            holyarrs@{ img: "https://raw.githubusercontent.com/selfhst/icons/main/png/holyarrs.png", label: "HolyArrs", pos: "b", w: 40, h: 40, constraint: "on" }
         end
     end
 
@@ -182,14 +182,14 @@ flowchart TB
     prowlarr -->|"Cloudflare challenges"| flaresolverr
     tracearr -->|"playback stats"| servers
     seerr -->|"requests"| arr
-    holyarrs -.->|"sends downloads"| qbit & sabnzbd
+    holyarrs -->|"sends downloads"| qbit & sabnzbd
 
     traefik --> auth
     auth -->|"Tinyauth protects"| arr
     auth -->|"Pocket ID OIDC"| ai
     auth -->|"Pocket ID OIDC, Tinyauth"| tools
 
-    arr -->|"sends downloads"| qbit & sabnzbd
+    arr -.->|"sends downloads"| qbit & sabnzbd
     gluetun -.-|"via VPN"| qbit
 
     traefik --> ai
@@ -222,15 +222,17 @@ There are three kinds of profile:
 
 | Group | Starts | Use it when |
 | --- | --- | --- |
-| `basic` | Media servers, the *arr apps, Seerr, Tracearr, qBittorrent behind the VPN, Homepage, Glances and DDNS Updater | You reach the apps by host port or over Tailscale, without Traefik |
+| `basic` | Media servers, HolyArrs, Seerr, Tracearr, qBittorrent behind the VPN, Homepage, Glances and DDNS Updater | You reach the apps by host port or over Tailscale, without Traefik |
 | `default` | Everything in `basic`, plus Traefik and Tailscale | The usual setup, and the value `.env.example` ships with |
-| `full` | Every long-running service in the repo, including home automation, FlareSolverr, AI, Pocket ID, Tinyauth, Homarr, UpSnap, Pi-hole, Gangplank and Cloudflared | The host is dedicated to this stack and you want all of it |
+| `full` | Every long-running service in the repo except the classic *arr apps, including home automation, FlareSolverr, AI, Pocket ID, Tinyauth, Homarr, UpSnap, Pi-hole, Gangplank and Cloudflared | The host is dedicated to this stack and you want all of it |
 
 The AI stack, Pocket ID, Tinyauth, Homarr and Cloudflared are heavy or need extra setup. Home
 automation and FlareSolverr are not needed by everyone. Pi-hole and Gangplank change how the host or router
 behaves, and UpSnap needs the host network. So only `full` or their own profiles start them.
-Configarr is in no group. It only runs when you call it, see Configarr under Media. HolyArrs is in
-no group either while it is being tried out, so only its own `holyarrs` profile starts it.
+
+HolyArrs replaces the classic *arr apps, so Sonarr, Radarr, Prowlarr, Bazarr and Configarr are in no
+group, not even `full`. Add `arrs` to run them, next to HolyArrs or instead of it. `arrs` also
+includes Seerr.
 
 ### Dependencies
 
@@ -249,8 +251,9 @@ Other links are optional. `sonarr` on its own starts only Sonarr.
 COMPOSE_PROFILES="default"                  # the usual stack behind Traefik
 COMPOSE_PROFILES="default,auth,ai"          # plus Pocket ID and the AI stack
 COMPOSE_PROFILES="default,homarr"           # plus one extra app
-COMPOSE_PROFILES="plex,arrs,vpn,traefik"    # a media-only box
-COMPOSE_PROFILES="full"                     # everything
+COMPOSE_PROFILES="default,arrs"             # plus the classic *arr apps
+COMPOSE_PROFILES="plex,holyarrs,vpn,traefik" # a media-only box
+COMPOSE_PROFILES="full"                     # everything except the classic *arr apps
 ```
 
 To check what a value starts before launching it:
@@ -408,11 +411,12 @@ With the `traefik` profile on, the first start issues one wildcard certificate o
 DNS-01 challenge. Follow it with `docker compose logs -f traefik`. Re-run the same command after any
 `.env` change.
 
-### 6. Configure the *arr apps
+### 6. Configure the *arr apps (only with the `arrs` profile)
 
 Once Sonarr, Radarr and Prowlarr have started once and created their databases, run Configarr. It
 applies the TRaSH-Guides profiles, root folders, the qBittorrent download client, the Prowlarr app
-links and the FlareSolverr proxy, then exits. `up -d` never runs it, so run it again after changing
+links and the FlareSolverr proxy, then exits. With `arrs` on, every `up -d` runs it too, but on the
+very first start the apps may not be ready for it. Run it by hand then, and after changing
 [`config.yml`](apps/config/configarr/config.yml) or the qBittorrent password:
 
 ```bash
@@ -754,7 +758,7 @@ Transcodes go to `/transcode` (`PLEX_TRANSCODE_DIR`, default `/tmp`) instead of 
 #### [Prowlarr](https://prowlarr.com) ([definition](apps/media/prowlarr.yaml))
 Manages Usenet and torrent indexers for the *arr apps.
 - **Ports:** 9696:9696/tcp (PROWLARR_PORT), overlay only, see [Host ports](#host-ports)
-- **Profiles:** `prowlarr`, `configarr`, `arrs`, `media`, `basic`, `default`, `full`
+- **Profiles:** `prowlarr`, `configarr`, `arrs`
 
 #### [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) ([definition](apps/media/flaresolverr.yaml))
 Solves Cloudflare challenges for Prowlarr indexers that use them.
@@ -811,12 +815,12 @@ Sonarr and Radarr as a download client at `sabnzbd:8080` with the same API key.
 #### [Radarr](https://radarr.video) ([definition](apps/media/radarr.yaml))
 Finds, downloads and organizes movies from Usenet and torrents.
 - **Ports:** 7878:7878/tcp (RADARR_PORT), overlay only, see [Host ports](#host-ports)
-- **Profiles:** `radarr`, `configarr`, `arrs`, `media`, `basic`, `default`, `full`
+- **Profiles:** `radarr`, `configarr`, `arrs`
 
 #### [Bazarr](https://www.bazarr.media) ([definition](apps/media/bazarr.yaml))
 Downloads and manages subtitles for Radarr and Sonarr.
 - **Ports:** 6767:6767/tcp (BAZARR_PORT), overlay only, see [Host ports](#host-ports)
-- **Profiles:** `bazarr`, `arrs`, `media`, `basic`, `default`, `full`
+- **Profiles:** `bazarr`, `arrs`
 
 Its API key comes from `BAZARR_API_KEY` in `.env` (through `BAZARR__AUTH__APIKEY`), so it stays the
 same after a config reset. `scripts/setup-env.sh` generates it.
@@ -844,7 +848,7 @@ under *Settings > Services* at `http://radarr:7878` and `http://sonarr:8989`, wi
 One app for shows, movies and music that covers what Sonarr, Radarr, Lidarr, Prowlarr, Bazarr and
 Seerr do. It sends downloads to qBittorrent or SABnzbd and works with Plex and Jellyfin.
 - **Ports:** 6262:6262/tcp (HOLYARRS_PORT), overlay only, see [Host ports](#host-ports)
-- **Profiles:** `holyarrs` only, so no group starts it
+- **Profiles:** `holyarrs`, `media`, `basic`, `default`, `full`
 
 It mounts `/media` like the *arr apps and the download clients, so point its library and download
 folders at the same `/media/...` paths Sonarr and Radarr use and imports stay moves on one
@@ -856,7 +860,7 @@ the owner account right after the first start.
 #### [Sonarr](https://sonarr.tv) ([definition](apps/media/sonarr.yaml))
 Finds, downloads and organizes TV shows from Usenet and torrents.
 - **Ports:** 8989:8989/tcp (SONARR_PORT), overlay only, see [Host ports](#host-ports)
-- **Profiles:** `sonarr`, `configarr`, `arrs`, `media`, `basic`, `default`, `full`
+- **Profiles:** `sonarr`, `configarr`, `arrs`
 
 Its API key comes from `SONARR_API_KEY` in `.env` (through `SONARR__AUTH__APIKEY`), so it stays the
 same after a config reset. Radarr works the same way with `RADARR_API_KEY`. `scripts/setup-env.sh`
@@ -871,7 +875,7 @@ container name (used by Homepage, Configarr, Seerr and each other), `<app>.${DOM
 Syncs [TRaSH-Guides](https://trash-guides.info/) custom formats, quality definitions and quality
 profiles into Sonarr and Radarr, driven by [`apps/config/configarr/config.yml`](apps/config/configarr/config.yml).
 - **Ports:** none (run-once container)
-- **Profiles:** `configarr` only, so `docker compose up -d` never starts it
+- **Profiles:** `configarr`, `arrs`
 
 It needs `SONARR_API_KEY`, `RADARR_API_KEY` and `PROWLARR_API_KEY` in `.env`, reads them with
 `!env`, and reaches each app over the `traefik` network. It sets Sonarr's root folder to
@@ -892,9 +896,9 @@ run Configarr again, or let Prowlarr's own sync handle them. The applications ha
 purpose, because a tagged application only gets indexers with the same tag. Configarr deletes
 nothing, so anything you added by hand stays.
 
-It only runs when you call it. Naming a service on the command line turns on its profile, whatever
-`COMPOSE_PROFILES` says. It starts Sonarr, Radarr and Prowlarr if needed, applies the config and
-exits:
+With the `arrs` profile it runs on every `docker compose up -d` and exits. You can also call it
+yourself, because naming a service on the command line turns on its profile, whatever
+`COMPOSE_PROFILES` says. It starts Sonarr, Radarr and Prowlarr if needed:
 
 ```bash
 docker compose run --rm configarr

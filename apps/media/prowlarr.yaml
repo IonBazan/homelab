@@ -3,7 +3,7 @@ services:
   prowlarr:
     image: linuxserver/prowlarr:develop
     container_name: prowlarr
-    profiles: ["prowlarr", "configarr", "arrs", "media", "basic", "default", "full"]
+    profiles: ["prowlarr", "configarr", "arrs"]
     deploy:
       resources:
         limits:

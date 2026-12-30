@@ -73,8 +73,10 @@ that file), its category profiles, then the groups it belongs to:
 
 - `basic` — the everyday stack: media, arrs, vpn, tools, network
 - `default` — `basic` plus traefik and tailscale
-- `full` — every long-running service, always included
-- `media` / `arrs` / `plex` / `jellyfin` — media servers, and the *arr apps that manage them
+- `full` — every long-running service except the classic *arr apps
+- `media` / `plex` / `jellyfin` — media servers, HolyArrs and the media tools
+- `arrs` — the classic *arr apps and Configarr, which HolyArrs replaces, plus Seerr. Apart from Seerr,
+  they are in no other category or group
 - `vpn` — anything that must sit behind gluetun
 - `ai`, `auth`, `automation`, `homarr`, `network`, `pihole`, `tailscale`, `tools`, `traefik` — the
   remaining groupings
@@ -86,8 +88,9 @@ dependency instead.
 A new service goes in `basic` and `default` too, unless it is heavy, needs extra setup, or changes
 how the host behaves; those stay in `full` only.
 
-An on-demand tool (`configarr`) lists only its app profile, not even `full`, so `up -d` never starts
-it. `docker compose run --rm <app>` still works, because naming a service enables its profiles.
+A run-once tool (`configarr`) stays out of the groups, `full` included. `arrs` includes it, so `up -d`
+runs it with that profile. `docker compose run --rm <app>` works without the profile, because naming a
+service enables its profiles.
 
 ### Networking
 

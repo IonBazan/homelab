@@ -3,7 +3,7 @@ services:
   sonarr:
     container_name: sonarr
     image: linuxserver/sonarr:develop
-    profiles: ["sonarr", "configarr", "arrs", "media", "basic", "default", "full"]
+    profiles: ["sonarr", "configarr", "arrs"]
     deploy:
       resources:
         limits:

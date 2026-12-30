@@ -3,7 +3,7 @@ services:
   bazarr:
     image: linuxserver/bazarr
     container_name: bazarr
-    profiles: ["bazarr", "arrs", "media", "basic", "default", "full"]
+    profiles: ["bazarr", "arrs"]
     deploy:
       resources:
         limits:
